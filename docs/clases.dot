@@ -1,0 +1,16 @@
+digraph C { rankdir=BT; nodesep=0.4; ranksep=0.7;
+node [shape=record, fontname="Helvetica", fontsize=11]; edge [fontname="Helvetica", fontsize=10];
+Producto [label="{«abstract»\nProducto|+ nombre: str\l+ precio: float\l}"];
+PC [label="{«abstract»\nProductoControl|+ registro_ica: str\l+ frecuencia_dias: int\l}"];
+CP [label="{ControlPlagas|+ periodo_carencia_dias: int\l}"];
+CF [label="{ControlFertilizante|+ fecha_ultima_aplicacion: date\l}"];
+A [label="{Antibiotico|+ dosis_kg: float\l+ tipo_animal: TipoAnimal\l}"];
+T [label="{«enumeration»\nTipoAnimal|BOVINO\lCAPRINO\lPORCINO\l}"];
+F [label="{Factura|+ fecha: date\l+ productos: tuple\l+ valor_total: float\l}"];
+Cl [label="{Cliente|+ nombre: str\l+ cedula: str\l|+ facturas(): tuple\l+ agregar_factura(f: Factura)\l}"];
+PC->Producto [arrowhead=onormal]; A->Producto [arrowhead=onormal];
+CP->PC [arrowhead=onormal]; CF->PC [arrowhead=onormal];
+F->Producto [dir=back, arrowtail=odiamond, arrowhead=none, taillabel="0..*", headlabel="1..*", labeldistance=2];
+Cl->F [dir=none, taillabel="1", headlabel="0..*", labeldistance=2];
+A->T [style=dashed, arrowhead=vee];
+}

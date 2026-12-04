@@ -1,0 +1,9 @@
+digraph K { rankdir=LR; node [shape=component, fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=10];
+Test [label="«component»\nTest"]; Main [label="main.py"]; Modelo [label="«component»\nModelo"];
+Test->Modelo [style=dashed, arrowhead=vee, label="«use»"];
+Main->Modelo [style=dashed, arrowhead=vee, label="«use»"];
+Persistencia [label="«component»\nPersistencia"];
+Persistencia->Modelo [style=dashed, arrowhead=vee, label="«use»"];
+Main->Persistencia [style=dashed, arrowhead=vee, label="«use»"];
+Test->Persistencia [style=dashed, arrowhead=vee, label="«use»"];
+}
